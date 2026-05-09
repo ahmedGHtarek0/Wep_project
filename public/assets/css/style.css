@@ -1,0 +1,428 @@
+/* 
+    TRENDY ULTIMATE DESIGN SYSTEM
+    Philosophy: Luxury Fashion-Tech / Elite SaaS
+    Version: 2.0 (Hero Edition)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Outfit:wght@100;300;500;900&display=swap');
+
+:root {
+    /* Color Palette - Midnight Luxury */
+    --primary: #d4af37;
+    --primary-glow: rgba(212, 175, 55, 0.4);
+    --secondary: #f1c40f;
+    --bg: #050505;
+    --bg-mesh: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+               radial-gradient(at 50% 0%, hsla(225,39%,30%,0.1) 0, transparent 50%), 
+               radial-gradient(at 100% 0%, hsla(339,49%,30%,0.1) 0, transparent 50%);
+    --surface: #0f0f0f;
+    --surface-elevated: #1a1a1a;
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.6);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-bright: rgba(255, 255, 255, 0.15);
+    
+    /* Glass Effects */
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.05);
+    --glass-blur: blur(25px);
+    
+    /* Motion */
+    --transition-fast: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    --transition-slow: 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+    
+    /* Spacing */
+    --section-padding: clamp(5rem, 10vw, 15rem);
+    --container-padding: clamp(1.5rem, 5vw, 8%);
+}
+
+/* Theme: Ivory (Light Luxury) */
+body[data-theme="ivory"] {
+    --bg: #f8f8f8;
+    --bg-mesh: radial-gradient(at 0% 0%, hsla(0,0%,100%,1) 0, transparent 50%), 
+               radial-gradient(at 50% 0%, hsla(225,39%,90%,0.5) 0, transparent 50%);
+    --surface: #ffffff;
+    --surface-elevated: #f0f0f0;
+    --text: #0a0a0a;
+    --text-dim: rgba(0, 0, 0, 0.5);
+    --border: rgba(0, 0, 0, 0.05);
+    --border-bright: rgba(0, 0, 0, 0.1);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(0, 0, 0, 0.05);
+}
+
+/* Theme: Aurelian (The Gold Standard) */
+body[data-theme="aurelian"] {
+    --primary: #f1c40f;
+    --primary-glow: rgba(241, 196, 15, 0.5);
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --border: rgba(241, 196, 15, 0.15);
+    --glass-bg: rgba(241, 196, 15, 0.03);
+}
+
+/* Selected Size State */
+.size-option-input:checked + .size-box {
+    border-color: var(--primary) !important;
+    background: var(--primary) !important;
+    color: #000 !important;
+    box-shadow: 0 0 30px var(--primary-glow);
+    transform: scale(1.05);
+}
+
+/* Wishlist Active State */
+.wishlist-btn.active {
+    background: #ff4b2b !important;
+    border-color: #ff4b2b !important;
+    color: white !important;
+    box-shadow: 0 0 20px rgba(255, 75, 43, 0.4);
+}
+
+/* Quantity Control */
+.qty-control {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+}
+
+.qty-btn {
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.2rem;
+    font-weight: 900;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+
+.qty-btn:hover { color: var(--primary); }
+
+/* Reset & Global */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    background-image: var(--bg-mesh);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+    transition: background var(--transition-smooth), color var(--transition-smooth);
+}
+
+/* Typography Overhaul */
+h1, h2, h3, h4, .font-editorial {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.font-tech { font-family: 'Outfit', sans-serif; text-transform: uppercase; letter-spacing: 0.2em; }
+
+/* Fluid Spacing Utilities */
+.section-p { padding: var(--section-padding) var(--container-padding); }
+.container { max-width: 1920px; margin: 0 auto; padding: 0 var(--container-padding); }
+
+/* Liquid Glass Elements */
+.liquid-glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Dynamic Navbar */
+.nav-ultra {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 1400px;
+    height: 80px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 3rem;
+    border-radius: 100px;
+    transition: all var(--transition-smooth);
+}
+
+.nav-ultra.scrolled {
+    top: 1rem;
+    height: 70px;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+}
+
+.nav-ultra .logo {
+    font-size: 1.8rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+}
+
+.nav-links-elite {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+}
+
+.nav-links-elite a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.nav-links-elite a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--primary);
+    transition: width var(--transition-fast);
+}
+
+.nav-links-elite a:hover::after { width: 100%; }
+
+/* Hero Level Section */
+.hero-luxury {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #000;
+}
+
+.hero-video-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    filter: brightness(0.5) contrast(1.1);
+    opacity: 0;
+    animation: fadeIn 2s forwards 0.5s;
+}
+
+.hero-gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.4) 100%),
+                linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, #050505 100%);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 1200px;
+}
+
+.hero-eyebrow {
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: 1rem;
+    margin-bottom: 2rem;
+    display: block;
+    transform: translateY(30px);
+    opacity: 0;
+    animation: slideUp 1s forwards 0.8s;
+}
+
+.hero-title {
+    font-size: clamp(4rem, 12vw, 10rem);
+    color: #fff;
+    margin-bottom: 3rem;
+    overflow: hidden;
+}
+
+.hero-title span {
+    display: block;
+    transform: translateY(110%);
+    animation: revealText 1.5s cubic-bezier(0.77, 0, 0.175, 1) forwards 1s;
+}
+
+/* Premium Buttons */
+.btn-magnetic {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 4rem;
+    background: var(--primary);
+    color: #000;
+    text-decoration: none;
+    font-weight: 900;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: all var(--transition-smooth);
+    border: none;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn-magnetic::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-smooth);
+    z-index: -1;
+}
+
+.btn-magnetic:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.btn-magnetic:hover {
+    color: #000;
+    box-shadow: 0 0 30px var(--primary-glow);
+}
+
+/* Luxury Product Showcase */
+.product-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 4rem;
+}
+
+.premium-card {
+    position: relative;
+    background: var(--surface);
+    border-radius: 40px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: all var(--transition-smooth);
+}
+
+.premium-card:hover {
+    transform: translateY(-20px);
+    border-color: var(--primary);
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+}
+
+.card-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+}
+
+.card-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.premium-card:hover .card-visual img {
+    transform: scale(1.1);
+}
+
+.card-overlay-actions {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(50px);
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    transition: all var(--transition-smooth);
+    z-index: 10;
+}
+
+.premium-card:hover .card-overlay-actions {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes revealText { from { transform: translateY(110%); } to { transform: translateY(0); } }
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+    .nav-ultra { width: 95%; padding: 0 2rem; }
+    .hero-title { font-size: 6rem; }
+}
+
+@media (max-width: 768px) {
+    .nav-links-elite { display: none; } /* Mobile Menu Placeholder */
+    .hero-title { font-size: 4rem; }
+    .section-p { padding: 5rem 1.5rem; }
+}
+
+/* CUSTOM CURSOR (Optional/Elite) */
+.custom-cursor {
+    width: 20px;
+    height: 20px;
+    background: var(--primary);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: transform 0.1s ease;
+}
+
+/* PRELOADER */
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.loader-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    color: var(--primary);
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+

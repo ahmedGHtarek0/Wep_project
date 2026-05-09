@@ -1,0 +1,192 @@
+/* 
+    TRENDY ADMIN ENTERPRISE
+    Philosophy: High-Tech Analytics / Elite Management
+*/
+
+:root {
+    --admin-sidebar: #0a0a0a;
+    --admin-bg: #050505;
+    --admin-accent: #d4af37;
+    --admin-surface: #121212;
+    --admin-border: rgba(255, 255, 255, 0.05);
+    --admin-text: #ffffff;
+    --admin-text-dim: rgba(255, 255, 255, 0.5);
+}
+
+body.admin-body {
+    background: var(--admin-bg);
+    color: var(--admin-text);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar: Liquid Glass */
+.sidebar {
+    width: 300px;
+    background: var(--admin-sidebar);
+    border-right: 1px solid var(--admin-border);
+    padding: 3rem 2rem;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    transition: all 0.3s ease;
+}
+
+.sidebar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--admin-accent);
+    margin-bottom: 5rem;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.sidebar-menu {
+    list-style: none;
+    flex: 1;
+}
+
+.sidebar-menu li {
+    margin-bottom: 1rem;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    color: var(--admin-text-dim);
+    text-decoration: none;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active {
+    background: rgba(212, 175, 55, 0.1);
+    color: var(--admin-accent);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    padding: 4rem 5%;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5rem;
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+/* Stats Grid: Glass Widgets */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    margin-bottom: 5rem;
+}
+
+.stat-card {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    padding: 2.5rem;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover { transform: translateY(-10px); border-color: var(--admin-accent); }
+
+.stat-card h4 {
+    color: var(--admin-text-dim);
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+}
+
+.stat-card .value {
+    font-size: 2.5rem;
+    font-weight: 900;
+    font-family: 'Outfit', sans-serif;
+}
+
+.stat-card .trend {
+    font-size: 0.75rem;
+    color: #00ff88;
+    margin-top: 1rem;
+    display: block;
+}
+
+/* Data Tables */
+.admin-table-container {
+    background: var(--admin-surface);
+    border: 1px solid var(--admin-border);
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table th {
+    background: rgba(255,255,255,0.02);
+    padding: 2rem;
+    text-align: left;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--admin-text-dim);
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-table td {
+    padding: 2rem;
+    border-bottom: 1px solid var(--admin-border);
+    font-size: 0.9rem;
+}
+
+.admin-table tr:hover { background: rgba(255,255,255,0.01); }
+
+/* Status Pills */
+.status-pill {
+    padding: 0.6rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.status-completed { background: rgba(0, 255, 136, 0.1); color: #00ff88; }
+.status-pending { background: rgba(255, 187, 0, 0.1); color: #ffbb00; }
+
+/* Responsive Admin */
+@media (max-width: 1024px) {
+    .sidebar { width: 80px; padding: 2rem 1rem; }
+    .sidebar-brand, .sidebar-menu span { display: none; }
+}
+
+@media (max-width: 768px) {
+    .admin-container { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--admin-border); }
+}
